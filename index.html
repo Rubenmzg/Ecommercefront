@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tienda • UI</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    </head>
+    <body>
+    <header class="site-header">
+        <div class="container nav">
+        <a class="brand" href="#">Tienda<span>UI</span></a>
+
+        <form id="searchForm" class="search">
+            <input id="search" type="search" placeholder="Buscar productos…" aria-label="Buscar" />
+        </form>
+
+        <div class="nav-actions">
+            <button id="themeToggle" class="icon-btn" aria-label="Cambiar tema">🌓</button>
+            <button id="openCart" class="icon-btn badge" aria-label="Abrir carrito">
+            🛒 <span id="cartCount" class="count">0</span>
+            </button>
+        </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+        <h1>Nuevas colecciones</h1>
+        <p>UI limpia, rápida y responsive. Solo Front-End.</p>
+        <a href="#catalogo" class="btn btn-primary">Ver catálogo</a>
+        </section>
+
+        <section id="catalogo" class="catalog">
+        <aside class="filters">
+            <h2>Filtrar</h2>
+
+            <label class="field">
+            <span>Categoría</span>
+            <select id="category">
+                <option value="all">Todas</option>
+                <option value="ropa">Ropa</option>
+                <option value="accesorios">Accesorios</option>
+                <option value="hogar">Hogar</option>
+            </select>
+            </label>
+
+            <label class="field">
+            <span>Precio máx: <b id="priceLabel">$500</b></span>
+            <input id="price" type="range" min="20" max="500" value="500" />
+            </label>
+
+            <label class="field">
+            <span>Ordenar por</span>
+            <select id="sort">
+                <option value="popular">Más popular</option>
+                <option value="price-asc">Precio: menor a mayor</option>
+                <option value="price-desc">Precio: mayor a menor</option>
+                <option value="name-asc">Nombre: A-Z</option>
+            </select>
+            </label>
+        </aside>
+
+        <div class="grid" id="grid"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+        <p>© 2025 Tu Marca. UI demo sin backend.</p>
+        </div>
+    </footer>
+
+    <!-- Drawer Carrito -->
+    <div id="cartDrawer" class="drawer">
+        <div class="drawer-inner">
+        <div class="drawer-header">
+            <h3>Tu carrito</h3>
+            <button id="closeCart" class="icon-btn" aria-label="Cerrar">✖</button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="drawer-footer">
+            <div class="total">
+            <span>Total</span>
+            <strong id="cartTotal">$0.00</strong>
+            </div>
+            <button class="btn btn-primary" disabled>Ir a pagar (demo)</button>
+        </div>
+        </div>
+        <div class="backdrop" id="cartBackdrop"></div>
+    </div>
+
+    <script src="js/app.js" type="module"></script>
+</body>
+</html>
